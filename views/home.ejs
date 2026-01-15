@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> Bookmark Saver </title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+    <div class="main-container">
+        <h1> Bookmark Saver </h1>
+        <div class="input-container">
+            <form action="/bookmark" method="post">
+                <input type="text" name="name" id="bookmark-name" placeholder="Bookmark Name">
+                <input type="url" name="url" id="bookmark-url" placeholder="Bookmark URL">
+                <button id="add-bookmark"> Add Bookmark </button>
+            </form>
+        </div>
+
+        <ul id="bookmark-list">
+            <% for(bookmark of data) { %>
+                <li>
+                    <a href="<%= bookmark.url %>"> <%= bookmark.name %></a>
+                    <form action="/bookmark/<%= bookmark.id %>?_method=DELETE" method="post">
+                        <button> Remove </button>
+                    </form>
+                </li>
+            <% } %>
+        </ul>
+    </div>
+</body>
+</html>
